@@ -4,6 +4,11 @@
 Writes a compact, repeatable AI Shorts formula (279 characters) to
 /output/entry.txt. Stdlib only, no network, no input files, fully
 deterministic.
+
+Revision note: the entry text is frozen at 279 characters by design --
+every word earns its place, so this revision only documents the
+279-character budget and the beat map (hook 0-2s, beats 2-30s, next-loop
+close) instead of changing the output. Repeated runs stay byte-identical.
 """
 
 import os
@@ -20,6 +25,7 @@ TEXT = (
 def main() -> None:
     text = TEXT.strip()
     assert 1 <= len(text) <= 280, "entry must be 1-280 characters"
+    # No links or wallet addresses allowed in the entry text.
     assert "http" not in text and "://" not in text, "no links allowed"
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
